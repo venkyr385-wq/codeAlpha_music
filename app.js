@@ -10,7 +10,7 @@ const playlist = [
   { title: "Vachindamma",                artist: "Vijay Deverakonda | Geetha Govindam", src: "songs/Vachindamma - SenSongsMp3.Co.mp3",                   cover: "covers/vachindamma.jpg",      type: "song" },
   { title: "What The F",                 artist: "Husharu",                             src: "songs/What The F - SenSongsMp3.Co.mp3",                    cover: "covers/whatthef.jpg",         type: "song" },
   { title: "What The Life",              artist: "Vijay Deverakonda | Geetha Govindam", src: "songs/What The Life - SenSongsMp3.Co.mp3",                 cover: "covers/whatthelife.jpg",      type: "song" },
-  { title: "Yenti Yenti",               artist: "Telugu",                              src: "songs/Yenti Yenti - SenSongsMp3.Co.mp3",                   cover: "covers/yentiyenti.jpg",       type: "song" },
+  { title: "Yenti Yenti",                artist: "Telugu",                              src: "songs/Yenti Yenti - SenSongsMp3.Co.mp3",                   cover: "covers/yentiyenti.jpg",       type: "song" },
   // ── BGMs ──
   { title: "Aaya Sher",                  artist: "BGM",                                 src: "songs/Aaya Sher.mp3",                                      cover: "covers/aaya_sher.jpg",        type: "bgm"  },
   { title: "Beast Mode",                 artist: "BGM",                                 src: "songs/Beast Mode.mp3",                                     cover: "covers/beast_mode.jpg",       type: "bgm"  },
@@ -237,7 +237,22 @@ btnRepeat.addEventListener('click', () => {
   btnRepeat.classList.toggle('active', isRepeat);
 });
 
-volumeSlider.addEventListener('input', () => { audio.volume = volumeSlider.value; });
+function updateVolumeColor() {
+  const value = parseFloat(volumeSlider.value);
+  const percent = `${Math.round(value * 100)}%`;
+  const hue = 12 - Math.round(value * 12);
+  const lightness = 48 + Math.round(value * 18);
+  const volumeColor = `hsl(${hue}, 100%, ${lightness}%)`;
+  volumeSlider.style.setProperty('--volume-percent', percent);
+  volumeSlider.style.setProperty('--volume-color', volumeColor);
+}
+
+volumeSlider.addEventListener('input', () => {
+  audio.volume = volumeSlider.value;
+  updateVolumeColor();
+});
+
+updateVolumeColor();
 
 // ── Playback Speed ──
 speedBtns.forEach(btn => {
